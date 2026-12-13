@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourFinance — туризм мен қаржы бір бағытта</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #e0f2fe;
+      --accent-teal: #ccfbf1;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, transparent 45%),
+                  radial-gradient(circle at bottom left, #ccfbf1 0%, transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-teal);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.5vw, 50px);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-card .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .mini-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-num {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 36px;
+      font-size: 16px;
+    }
+
+    /* About */
+    .about-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .goal-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .goal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .goal-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .audience-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .audience-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .audience-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .service-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .service-tags {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-tags li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Tariffs */
+    .tariffs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .tariff-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .tariff-card.popular {
+      border: 2px solid var(--primary);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tariff-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tariff-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .tariff-price {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .tariff-price span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tariff-features {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+      flex-grow: 1;
+      font-size: 14px;
+    }
+
+    .tariff-features li {
+      display: flex;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .tariff-features li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .info-item strong,
+    .info-item a {
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .consent {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-teal);
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-top,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .audience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid,
+      .tariffs-grid,
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-cards,
+      .audience-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <span class="logo-badge">TF</span>
+        <span>TourFinance</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">Біз туралы</a>
+        <a href="#services">Қызметтер</a>
+        <a href="#tariffs">Тарифтер</a>
+        <a href="#contact">Байланыс</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Кеңес алу</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Туризм мен қаржы — бір бағытта</span>
+          <h1>Сапар мен қаржы — бір қолда</h1>
+          <p>Бюджет, бухгалтерия, есеп — бір жерде. Туристік агенттіктерге, қонақүйлерге, кәсіпкерлерге және жеке тұлғаларға қаржыны жүйелі басқаруға көмектесеміз.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Кеңес алу</a>
+            <a href="#tariffs" class="btn btn-outline">Тарифтерді көру</a>
+          </div>
+        </div>
+
+        <div class="hero-cards">
+          <div class="mini-card">
+            <div class="icon">🏨</div>
+            <h3>Қонақүйлерге</h3>
+            <p>Маусымдық кірістер мен шығыстарды нақты бақылау</p>
+          </div>
+          <div class="mini-card">
+            <div class="icon">🧾</div>
+            <h3>Бухгалтерия</h3>
+            <p>Бастапқы құжаттар, салық есептілігі және айлық есеп</p>
+          </div>
+          <div class="mini-card">
+            <div class="icon">✈️</div>
+            <h3>Саяхат бюджеті</h3>
+            <p>Сапар шығындарын алдын ала жоспарлау және оңтайландыру</p>
+          </div>
+          <div class="mini-card">
+            <div class="icon">₸</div>
+            <h3>Тарифтер</h3>
+            <p>Барлық бағалар теңгемен, жасырын төлемдерсіз</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <span class="section-num">01 · Біз туралы</span>
+        <h2>Туризм мен қаржыны бір бағытқа біріктіреміз</h2>
+        <p class="section-sub">TourFinance — туризм мен қаржылық қызметтерді біріктіретін компания. Біз туристік агенттіктерге, қонақүйлерге, кәсіпкерлерге және қарапайым адамдарға бюджетті дұрыс жоспарлауға, кірістер мен шығыстарды бақылауға, бухгалтерлік есеп жүргізуге көмектесеміз.</p>
+
+        <div class="about-top">
+          <div class="card">
+            <h3>Біздің мақсат</h3>
+            <ul class="goal-list">
+              <li>Әр клиенттің ақшасы жоспарлы әрі ашық жұмсалуы</li>
+              <li>Туризм бизнесіне сенімді қаржылық тірек болу</li>
+              <li>Саяхатты қаржылық стресссіз ұйымдастыруға көмектесу</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Неге TourFinance?</h3>
+            <p style="color: var(--muted); margin-top: 12px;">Біз туризм саласының маусымдық ерекшеліктерін де, бухгалтерлік-салықтық талаптарды да терең түсінеміз. Сондықтан сізге тек құрғақ цифрлар емес, нақты басқарушылық шешімдер береміз.</p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong>2 сала</strong>
+            <span>Туризм мен қаржыны бір командада біріктіреміз</span>
+          </div>
+          <div class="stat-box">
+            <strong>₸ Теңгемен</strong>
+            <span>Барлық есептер мен бағалар теңгеде, жасырын төлемсіз</span>
+          </div>
+          <div class="stat-box">
+            <strong>24 сағ</strong>
+            <span>Өтінімге бір жұмыс күні ішінде жауап береміз</span>
+          </div>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience-card">
+            <h3>Туристік агенттіктер</h3>
+            <p>Турлардың өзіндік құны мен табысын нақты есептеу</p>
+          </div>
+          <div class="audience-card">
+            <h3>Қонақүйлер</h3>
+            <p>Маусымдық кірістер мен шығыстарды бақылау</p>
+          </div>
+          <div class="audience-card">
+            <h3>Кәсіпкерлер</h3>
+            <p>Бухгалтерлік есеп пен салық тәртібі</p>
+          </div>
+          <div class="audience-card">
+            <h3>Жеке тұлғалар</h3>
+            <p>Саяхат пен отбасы бюджетін жоспарлау</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="background: var(--surface-alt);">
+      <div class="container">
+        <span class="section-num">02 · Қызметтер</span>
+        <h2>Ақшаңыз бен сапарыңыз — тәртіпте</h2>
+        <p class="section-sub">Бухгалтерлік есептен бастап саяхат, отбасы және іс-шара бюджетін жоспарлауға дейін — бәрін бір жерден аласыз.</p>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div>
+              <div class="service-num">01</div>
+              <h3>Бухгалтерлік есеп</h3>
+              <p>Туристік агенттіктер, қонақүйлер мен кәсіпкерлер үшін толық бухгалтерлік есеп: бастапқы құжаттар, есептілік, салық декларациялары.</p>
+            </div>
+            <ul class="service-tags">
+              <li>Бастапқы құжаттарды өңдеу</li>
+              <li>Салық есептілігі</li>
+              <li>Ай сайынғы қаржылық есеп</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-num">02</div>
+              <h3>Саяхат бюджетін жоспарлау</h3>
+              <p>Билет, қонақүй, трансфер, сақтандыру және күнделікті шығындарды алдын ала есептеп, артық шығынның алдын аламыз.</p>
+            </div>
+            <ul class="service-tags">
+              <li>Маршрут бойынша смета</li>
+              <li>Валюталық шығындарды бақылау</li>
+              <li>Жеке және топтық турлар</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-num">03</div>
+              <h3>Отбасы бюджетін жоспарлау</h3>
+              <p>Ай сайынғы кіріс-шығыс балансын құру, қаржылық қауіпсіздік қорын жинау және мақсатты жинақ жоспарын жасау.</p>
+            </div>
+            <ul class="service-tags">
+              <li>Айлық шығындар кестесі</li>
+              <li>Жинақ және резерв жоспары</li>
+              <li>Қаржылық кеңес</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-num">04</div>
+              <h3>Іс-шара шығындарын жоспарлау</h3>
+              <p>Корпоратив, тур-экспедиция, конференция және отбасылық іс-шаралардың толық бюджетін есептеу және бақылау.</p>
+            </div>
+            <ul class="service-tags">
+              <li>Толық смета құру</li>
+              <li>Мердігерлер төлемін бақылау</li>
+              <li>Қорытынды қаржылық есеп</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-num">05</div>
+              <h3>Кіріс пен шығысты бақылау</h3>
+              <p>Ақша ағындарын тұрақты талдау, артық шығындарды анықтау және бизнестің таза табысын арттыруға арналған есептер.</p>
+            </div>
+            <ul class="service-tags">
+              <li>Cash-flow талдауы</li>
+              <li>Шығындарды оңтайландыру</li>
+              <li>Түсінікті есеп кестелері</li>
+            </ul>
+          </div>
+
+          <div class="service-card" style="background: linear-gradient(135deg, #0f766e, #115e59); color: #fff;">
+            <div>
+              <div class="service-num" style="color: #99f6e4;">ЖЕКЕ ШЕШІМ</div>
+              <h3>Өтінім қалдыру</h3>
+              <p style="color: #ccfbf1;">Сіздің міндетіңізге сай жеке жоспар мен есеп үлгісін дайындап береміз. Алғашқы кеңес — тегін.</p>
+            </div>
+            <a href="#contact" class="btn" style="background: #fff; color: #0f766e;">Өтінім қалдыру</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tariffs -->
+    <section id="tariffs">
+      <div class="container">
+        <span class="section-num">03 · Тарифтер</span>
+        <h2>Ашық бағалар — теңгеде</h2>
+        <p class="section-sub">Қажеттілігіңізге сай тарифті таңдаңыз. Барлық бағалар айына теңгемен көрсетілген, жасырын төлемдер жоқ.</p>
+
+        <div class="tariffs-grid">
+          <div class="tariff-card">
+            <div class="tariff-name">START</div>
+            <div class="tariff-desc">Жеке тұлғалар мен шағын бизнеске</div>
+            <div class="tariff-price">60 000₸ <span>/ айына</span></div>
+            <ul class="tariff-features">
+              <li>Саяхат немесе отбасы бюджетін жоспарлау</li>
+              <li>Кіріс пен шығысты айлық бақылау</li>
+              <li>Ай сайынғы қысқа есеп</li>
+              <li>Чат арқылы кеңес</li>
+            </ul>
+            <button type="button" class="btn btn-outline" onclick="selectTariff('START — 60 000₸/ай')">Тарифті таңдау</button>
+          </div>
+
+          <div class="tariff-card popular">
+            <span class="badge-popular">Танымал</span>
+            <div class="tariff-name">BUSINESS</div>
+            <div class="tariff-desc">Туристік агенттіктер мен кәсіпкерлерге</div>
+            <div class="tariff-price">100 000₸ <span>/ айына</span></div>
+            <ul class="tariff-features">
+              <li>START тарифіндегі барлығы</li>
+              <li>Толық бухгалтерлік есеп</li>
+              <li>Салық есептілігін тапсыру</li>
+              <li>Іс-шара шығындарын жоспарлау</li>
+              <li>Жеке менеджер</li>
+            </ul>
+            <button type="button" class="btn btn-primary" onclick="selectTariff('BUSINESS — 100 000₸/ай')">Тарифті таңдау</button>
+          </div>
+
+          <div class="tariff-card">
+            <div class="tariff-name">PREMIUM</div>
+            <div class="tariff-desc">Қонақүйлер мен өсіп келе жатқан компанияларға</div>
+            <div class="tariff-price">150 000₸ <span>/ айына</span></div>
+            <ul class="tariff-features">
+              <li>BUSINESS тарифіндегі барлығы</li>
+              <li>Ақша ағынын терең талдау</li>
+              <li>Маусымдық қаржылық стратегия</li>
+              <li>Апта сайынғы есеп</li>
+              <li>Басым қолдау 24/7</li>
+            </ul>
+            <button type="button" class="btn btn-outline" onclick="selectTariff('PREMIUM — 150 000₸/ай')">Тарифті таңдау</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="background: var(--surface-alt);">
+      <div class="container">
+        <span class="section-num">04 · Байланыс</span>
+        <h2>Кеңес алыңыз — алғашқы кездесу тегін</h2>
+        <p class="section-sub">Өтінім қалдырыңыз: маманымыз бір жұмыс күні ішінде хабарласып, сізге қолайлы шешімді ұсынады.</p>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="info-item">
+              <small>Телефон</small>
+              <a href="tel:+77018346899">+7 (701) 834 68 99</a>
+            </div>
+            <div class="info-item">
+              <small>Email</small>
+              <a href="mailto:info@tourfinance.kz">info@tourfinance.kz</a>
+            </div>
+            <div class="info-item">
+              <small>Мекенжай</small>
+              <strong>Ақтау, Қазақстан</strong>
+            </div>
+            <div class="info-item">
+              <small>Жұмыс уақыты</small>
+              <strong>Дс–Жм, 09:00–18:00</strong>
+            </div>
+          </div>
+
+          <form id="leadForm">
+            <div class="form-row">
+              <div>
+                <label for="name">Аты-жөніңіз *</label>
+                <input id="name" name="name" type="text" placeholder="Мысалы: Амина Бақыт" required />
+              </div>
+              <div>
+                <label for="phone">Телефон *</label>
+                <input id="phone" name="phone" type="tel" placeholder="+7 (700) 000 00 00" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="name@example.com" />
+              </div>
+              <div>
+                <label for="tariffSelect">Тариф немесе тақырып</label>
+                <select id="tariffSelect" name="tariff">
+                  <option value="Кеңес алу">Кеңес алу</option>
+                  <option value="START — 60 000₸/ай">START — 60 000₸/ай</option>
+                  <option value="BUSINESS — 100 000₸/ай">BUSINESS — 100 000₸/ай</option>
+                  <option value="PREMIUM — 150 000₸/ай">PREMIUM — 150 000₸/ай</option>
+                  <option value="Бухгалтерлік есеп">Бухгалтерлік есеп</option>
+                  <option value="Саяхат бюджеті">Саяхат бюджеті</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message">Хабарлама</label>
+              <textarea id="message" name="message" rows="3" placeholder="Сұрағыңызды қысқаша жазыңыз..."></textarea>
+            </div>
+
+            <p class="consent">Жіберу арқылы сіз жеке деректерді өңдеуге келісім бересіз.</p>
+            <button type="submit" class="btn btn-primary">Өтінім жіберу</button>
+            <div id="formStatus" class="form-status">Рақмет! Өтініміңіз қабылданды. Маманымыз бір жұмыс күні ішінде хабарласады.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>TourFinance</strong>
+      <span>© 2026 TourFinance · Ақтау, Қазақстан</span>
+    </div>
+  </footer>
+
+  <script>
+    function selectTariff(tariffName) {
+      const select = document.getElementById('tariffSelect');
+      select.value = tariffName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('leadForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formStatus').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
